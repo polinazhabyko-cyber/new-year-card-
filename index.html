@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>羊年大吉 · 新年快乐！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff8eb;
+      --bg-warm: #ffefd2;
+      --red-main: #d93a2b;
+      --red-dark: #a82319;
+      --red-soft: #ff6b5b;
+      --gold-main: #f5c344;
+      --gold-light: #ffe58f;
+      --gold-dark: #c98a1c;
+      --sheep-dark: #4e525a;
+      --sheep-mid: #6e737d;
+      --peach: #ffd5c2;
+      --card-paper: #fffdf7;
+      --ink: #3a2a22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #fffdf6 0%, #ffefd2 55%, #f9d89c 100%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Декоративный китайский узор на фоне */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(rgba(217, 58, 43, 0.07) 2px, transparent 2px),
+        radial-gradient(rgba(245, 195, 68, 0.12) 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      z-index: 0;
+    }
+
+    /* Холст для конфетти, салюта и красных конвертов */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Плавающие фоновые облака/искры */
+    .ambient-sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--gold-main);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      opacity: 0.45;
+      animation: floatSparkle 8s linear infinite;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.6); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ================= СЦЕНА 1: КОНВЕРТ (ОТКРЫТИЕ) ================= */
+    #envelopeStage {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #envelopeStage.hidden {
+      opacity: 0;
+      transform: scale(0.7) translateY(60px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(82vw, 310px);
+      aspect-ratio: 3 / 4.1;
+      cursor: pointer;
+      perspective: 1000px;
+      animation: envelopeFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #e84434 0%, #c6281c 65%, #a51c12 100%);
+      box-shadow: 
+        0 20px 45px rgba(168, 35, 25, 0.38),
+        inset 0 0 0 3px rgba(255, 229, 143, 0.55);
+      overflow: visible;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrapper:hover .envelope {
+      transform: scale(1.03);
+    }
+
+    /* Золотая рамка-орнамент */
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px dashed rgba(255, 229, 143, 0.65);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Золотой блик */
+    .envelope-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.25) 45%, transparent 60%);
+      background-size: 250% 100%;
+      animation: shineSweep 3.2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shineSweep {
+      0% { background-position: 150% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* Клапан конверта */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 38%;
+      background: linear-gradient(180deg, #f04e3e 0%, #d43224 100%);
+      border-radius: 18px 18px 50% 50% / 18px 18px 25% 25%;
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      box-shadow: 0 5px 12px rgba(120, 15, 10, 0.25);
+      border-bottom: 2px solid rgba(255, 229, 143, 0.6);
+    }
+
+    /* Золотая печать на клапане */
+    .envelope-seal {
+      position: absolute;
+      top: 66%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffe694, #f4be3b 65%, #c88515 100%);
+      border: 3px solid #fff6d1;
+      box-shadow: 0 4px 14px rgba(100, 20, 10, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 30px;
+      color: var(--red-dark);
+      font-weight: bold;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    /* Центральное тиснение на конверте */
+    .envelope-body-decor {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 28%;
+      z-index: 2;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .envelope-sublabel {
+      font-family: 'ZCOOL KuaiLe', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      color: #ffe8a3;
+      text-shadow: 0 2px 4px rgba(100, 10, 5, 0.5);
+      margin-bottom: 6px;
+    }
+
+    .envelope-year {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fff6d1;
+      letter-spacing: 2px;
+      background: rgba(130, 15, 10, 0.35);
+      padding: 4px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 229, 143, 0.45);
+    }
+
+    .tap-hint {
+      margin-top: 26px;
+      background: rgba(255, 253, 247, 0.92);
+      border: 2px solid var(--gold-main);
+      color: var(--red-dark);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 20px rgba(201, 138, 28, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: pulseHint 1.8s ease-in-out infinite;
+    }
+
+    .tap-hint span.ru {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #8c583a;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ================= СЦЕНА 2: ОТКРЫТКА ================= */
+    #cardStage {
+      position: relative;
+      z-index: 15;
+      width: min(94vw, 470px);
+      margin: 16px auto;
+      opacity: 0;
+      transform: scale(0.78) translateY(60px);
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    #cardStage.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card-paper);
+      border-radius: 28px;
+      padding: 22px 20px 24px;
+      box-shadow: 
+        0 22px 50px rgba(168, 35, 25, 0.18),
+        0 4px 14px rgba(201, 138, 28, 0.16),
+        inset 0 0 0 2px #f7dfa0;
+      overflow: hidden;
+      border: 3px solid #e44536;
+    }
+
+    /* Внутренняя декоративная рамка */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(245, 195, 68, 0.65);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Верхние фонарики и ветка */
+    .top-corner-decor {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 3;
+      margin-bottom: -8px;
+    }
+
+    .lantern-svg {
+      width: 58px;
+      height: auto;
+      transform-origin: top center;
+      animation: lanternSwing 3.4s ease-in-out infinite;
+    }
+
+    @keyframes lanternSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .year-badge {
+      background: linear-gradient(135deg, #e63e30, #b82216);
+      color: #ffefb5;
+      font-family: 'ZCOOL KuaiLe', cursive;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 10px rgba(184, 34, 22, 0.3);
+      border: 2px solid var(--gold-light);
+      margin-top: 6px;
+    }
+
+    .plum-branch {
+      width: 72px;
+      height: auto;
+      opacity: 0.95;
+    }
+
+    /* Заголовок каллиграфией: 羊财双收 */
+    .calligraphy-title {
+      text-align: center;
+      font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+      font-size: clamp(2.1rem, 7vw, 2.75rem);
+      color: #2b211c;
+      letter-spacing: 4px;
+      line-height: 1.1;
+      margin-top: 4px;
+      position: relative;
+      z-index: 3;
+      text-shadow: 2px 2px 0px rgba(245, 195, 68, 0.45);
+    }
+
+    .calligraphy-sub {
+      text-align: center;
+      color: var(--red-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Центральная иллюстрация овечки (SVG) */
+    .sheep-art-wrap {
+      position: relative;
+      width: min(88%, 310px);
+      margin: 6px auto 4px;
+      z-index: 3;
+      filter: drop-shadow(0 8px 12px rgba(78, 82, 90, 0.14));
+      animation: sheepBounce 3.2s ease-in-out infinite;
+    }
+
+    @keyframes sheepBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .sheep-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Блок с поздравлением */
+    .greeting-box {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      background: linear-gradient(180deg, #fff8e6 0%, #fff3d6 100%);
+      border: 2px solid #f3cf7a;
+      border-radius: 18px;
+      padding: 14px 14px 15px;
+      margin-top: 8px;
+      box-shadow: inset 0 2px 8px rgba(245, 195, 68, 0.18);
+    }
+
+    .greeting-main {
+      font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif;
+      font-size: clamp(1.35rem, 4.8vw, 1.68rem);
+      color: var(--red-main);
+      letter-spacing: 1.5px;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .greeting-sub {
+      font-size: 0.92rem;
+      color: #6b4735;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .greeting-ru {
+      font-size: 0.78rem;
+      color: #9b7259;
+      margin-top: 4px;
+    }
+
+    /* Коробка с предсказанием / случайным пожеланием */
+    .fortune-box {
+      position: relative;
+      z-index: 3;
+      margin-top: 12px;
+      min-height: 58px;
+      background: #fff9ee;
+      border: 1.5px dashed var(--red-soft);
+      border-radius: 15px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .fortune-box.pop {
+      animation: fortunePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #fff3d4;
+      border-color: var(--red-main);
+    }
+
+    @keyframes fortunePop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .fortune-cn {
+      font-family: 'ZCOOL KuaiLe', cursive;
+      font-size: 1.12rem;
+      color: var(--red-dark);
+      letter-spacing: 1px;
+    }
+
+    .fortune-ru {
+      font-size: 0.76rem;
+      color: #8b634c;
+      margin-top: 2px;
+    }
+
+    /* Интерактивные кнопки */
+    .actions {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 12px 12px;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e94333 0%, #c42518 100%);
+      color: #fff8e3;
+      box-shadow: 0 6px 0 #96180e, 0 10px 18px rgba(196, 37, 24, 0.32);
+      border: 1.5px solid #ffd97d;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      box-shadow: 0 2px 0 #96180e, 0 4px 10px rgba(196, 37, 24, 0.32);
+      transform: translateY(3px) scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe288 0%, #f4be3b 100%);
+      color: #6b2608;
+      box-shadow: 0 5px 0 #be8318, 0 8px 16px rgba(201, 138, 28, 0.28);
+      border: 1.5px solid #fff4c7;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.03);
+    }
+
+    .btn-gold:active {
+      box-shadow: 0 2px 0 #be8318;
+      transform: translateY(3px) scale(0.98);
+    }
+
+    /* Подвал открытки с печатью */
+    .card-footer {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(243, 207, 122, 0.65);
+      font-size: 0.8rem;
+      color: #8c634a;
+    }
+
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: #c72c20;
+      color: #fff5df;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 0.78rem;
+      line-height: 1.05;
+      text-align: center;
+      border: 2px solid #a11c12;
+      box-shadow: 0 2px 6px rgba(167, 28, 18, 0.28);
+      transform: rotate(-4deg);
+    }
+
+    /* Адаптивность для маленьких экранов */
+    @media (max-width: 400px) {
+      .card {
+        padding: 16px 14px 18px;
+        border-radius: 22px;
+      }
+      .actions {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        padding: 11px 10px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      #cardStage {
+        width: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновые искры -->
+  <div class="ambient-sparkles" id="sparklesContainer"></div>
+
+  <!-- Холст для салюта, конфетти и красных конвертов -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- СЦЕНА 1: КРАСНЫЙ КОНВЕРТ -->
+  <div id="envelopeStage">
+    <div class="envelope-wrapper" id="envelopeTrigger" title="点击打开 / Нажми, чтобы открыть">
+      <div class="envelope">
+        <div class="envelope-shine"></div>
+        <div class="envelope-flap" id="envelopeFlap"></div>
+        <div class="envelope-seal" id="envelopeSeal">羊</div>
+        <div class="envelope-body-decor">
+          <div class="envelope-sublabel">新春祝福 · 红包开启</div>
+          <div class="envelope-year">2027 羊年大吉</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tap-hint">
+      🧧 点击拆开红包 <span class="ru">Нажми, чтобы открыть</span>
+    </div>
+  </div>
+
+  <!-- СЦЕНА 2: ОСНОВНАЯ ОТКРЫТКА -->
+  <main id="cardStage">
+    <div class="card">
+      <!-- Верхние декоративные элементы -->
+      <div class="top-corner-decor">
+        <!-- Фонарь 春 -->
+        <svg class="lantern-svg" viewBox="0 0 80 110" fill="none">
+          <line x1="40" y1="0" x2="40" y2="14" stroke="#c98a1c" stroke-width="3"/>
+          <rect x="25" y="12" width="30" height="8" rx="3" fill="#f5c344" stroke="#3a2a22" stroke-width="2.5"/>
+          <ellipse cx="40" cy="48" rx="28" ry="28" fill="#e84434" stroke="#3a2a22" stroke-width="3"/>
+          <path d="M22 30 C18 42 18 54 22 66" stroke="#f5c344" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M58 30 C62 42 62 54 58 66" stroke="#f5c344" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="48" r="16" fill="#ffe58f" stroke="#3a2a22" stroke-width="2"/>
+          <text x="40" y="56" text-anchor="middle" font-size="22" font-weight="bold" fill="#b82216" font-family="serif">春</text>
+          <rect x="25" y="75" width="30" height="8" rx="3" fill="#f5c344" stroke="#3a2a22" stroke-width="2.5"/>
+          <path d="M34 84 L30 104 M40 84 L40 106 M46 84 L50 104" stroke="#d93a2b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="year-badge">2027 · 羊年</div>
+
+        <!-- Ветка сакуры/сливы -->
+        <svg class="plum-branch" viewBox="0 0 90 70" fill="none">
+          <path d="M88 15 C65 24 50 34 26 42" stroke="#7d4e38" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M58 28 C50 16 42 12 35 10" stroke="#7d4e38" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="38" r="10" fill="#ff9eb5" stroke="#3a2a22" stroke-width="2"/>
+          <circle cx="32" cy="38" r="3" fill="#ffe58f"/>
+          <circle cx="52" cy="18" r="9" fill="#ff9eb5" stroke="#3a2a22" stroke-width="2"/>
+          <circle cx="52" cy="18" r="2.5" fill="#ffe58f"/>
+          <circle cx="65" cy="36" r="8" fill="#ffb7c8" stroke="#3a2a22" stroke-width="2"/>
+          <circle cx="65" cy="36" r="2.5" fill="#ffe58f"/>
+        </svg>
+      </div>
+
+      <!-- Каллиграфическая надпись как на картинке -->
+      <h1 class="calligraphy-title">羊财双收</h1>
+      <p class="calligraphy-sub">✦ 羊年大吉 · 财源滚滚 · 喜气洋洋 ✦</p>
+
+      <!-- Милая овечка с золотыми слитками (в стиле вашей картинки) -->
+      <div class="sheep-art-wrap">
+        <svg class="sheep-svg" viewBox="0 0 360 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Правые красные конверты -->
+          <g transform="translate(275, 42) rotate(12)">
+            <rect x="0" y="0" width="34" height="46" rx="5" fill="#d93a2b" stroke="#2b211c" stroke-width="4"/>
+            <path d="M3 6 Q17 20 31 6" stroke="#f5c344" stroke-width="3.5" fill="none"/>
+            <circle cx="17" cy="14" r="4.5" fill="#ffe58f" stroke="#2b211c" stroke-width="2.5"/>
+          </g>
+          <g transform="translate(252, 72) rotate(-8)">
+            <rect x="0" y="0" width="34" height="46" rx="5" fill="#d93a2b" stroke="#2b211c" stroke-width="4"/>
+            <path d="M3 6 Q17 20 31 6" stroke="#f5c344" stroke-width="3.5" fill="none"/>
+            <circle cx="17" cy="14" r="4.5" fill="#ffe58f" stroke="#2b211c" stroke-width="2.5"/>
+          </g>
+
+          <!-- Левый кубик 發 -->
+          <g transform="translate(18, 165) rotate(-14)">
+            <rect x="0" y="0" width="42" height="46" rx="6" fill="#fffdf7" stroke="#2b211c" stroke-width="4"/>
+            <text x="21" y="33" text-anchor="middle" font-size="26" font-weight="900" fill="#d93a2b" font-family="serif">發</text>
+          </g>
+
+          <!-- Правый кубик 财 -->
+          <g transform="translate(282, 228) rotate(10)">
+            <rect x="0" y="0" width="46" height="42" rx="6" fill="#fffdf7" stroke="#2b211c" stroke-width="4"/>
+            <text x="23" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#d93a2b" font-family="serif">财</text>
+          </g>
+
+          <!-- Хлопушка слева внизу -->
+          <g transform="translate(36, 230)">
+            <rect x="0" y="0" width="22" height="32" rx="4" transform="rotate(-25 11 16)" fill="#d93a2b" stroke="#2b211c" stroke-width="3.5"/>
+            <rect x="22" y="16" width="20" height="28" rx="4" transform="rotate(-65 32 30)" fill="#f5c344" stroke="#2b211c" stroke-width="3.5"/>
+            <path d="M10 0 L6 -8 M16 -2 L18 -10" stroke="#d93a2b" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Нить с монетами справа -->
+          <g transform="translate(308, 145)">
+            <line x1="12" y1="0" x2="12" y2="85" stroke="#2b211c" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="12" cy="24" r="12" fill="#f5c344" stroke="#2b211c" stroke-width="3.5"/>
+            <rect x="8" y="20" width="8" height="8" fill="#fffdf7" stroke="#2b211c" stroke-width="2.5"/>
+            <circle cx="12" cy="48" r="12" fill="#f5c344" stroke="#2b211c" stroke-width="3.5"/>
+            <rect x="8" y="44" width="8" height="8" fill="#fffdf7" stroke="#2b211c" stroke-width="2.5"/>
+            <circle cx="12" cy="72" r="12" fill="#f5c344" stroke="#2b211c" stroke-width="3.5"/>
+            <rect x="8" y="68" width="8" height="8" fill="#fffdf7" stroke="#2b211c" stroke-width="2.5"/>
+            <path d="M7 84 L12 96 L17 84" fill="#d93a2b" stroke="#2b211c" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Ноги овечки -->
+          <line x1="132" y1="238" x2="130" y2="278" stroke="#2b211c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M120 278 L140 278" stroke="#2b211c" stroke-width="5" stroke-linecap="round"/>
+          <line x1="218" y1="238" x2="220" y2="278" stroke="#2b211c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M210 278 L230 278" stroke="#2b211c" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Тело овечки (дымчато-серая шерсть) -->
+          <path d="M88 166 C72 164 70 190 84 196 C76 214 96 232 118 226 C130 242 165 248 184 238 C205 246 238 238 246 220 C266 218 272 192 256 180 C264 164 244 148 224 154 C210 142 178 144 164 154 C144 142 108 148 88 166 Z" 
+                fill="url(#woolGrad)" stroke="#2b211c" stroke-width="5.5" stroke-linejoin="round"/>
+
+          <!-- Мягкие блики на шерсти -->
+          <ellipse cx="145" cy="195" rx="34" ry="20" fill="#ffffff" opacity="0.14"/>
+          <ellipse cx="212" cy="202" rx="22" ry="15" fill="#ffffff" opacity="0.12"/>
+
+          <!-- Красный шарф -->
+          <path d="M108 136 Q170 156 226 134 L230 154 Q172 178 106 156 Z" fill="#d93a2b" stroke="#2b211c" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M206 152 L224 198 L244 190 L224 148 Z" fill="#d93a2b" stroke="#2b211c" stroke-width="4.5" stroke-linejoin="round"/>
+
+          <!-- Левая рука и золотой слиток -->
+          <path d="M98 146 C74 142 62 134 56 126" stroke="#2b211c" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M36 106 C36 94 58 88 74 94 C88 88 104 102 98 118 C92 128 42 128 36 106 Z" fill="#f5c344" stroke="#2b211c" stroke-width="4.5"/>
+          <ellipse cx="68" cy="100" rx="12" ry="6" fill="#ffe58f"/>
+
+          <!-- Правая рука и золотой слиток -->
+          <path d="M242 146 C266 142 280 134 286 126" stroke="#2b211c" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M268 104 C270 92 292 88 308 94 C322 90 334 106 328 120 C320 130 272 128 268 104 Z" fill="#f5c344" stroke="#2b211c" stroke-width="4.5"/>
+          <ellipse cx="300" cy="100" rx="12" ry="6" fill="#ffe58f"/>
+
+          <!-- Уши -->
+          <ellipse cx="112" cy="96" rx="22" ry="11" transform="rotate(-14 112 96)" fill="#ffd5c2" stroke="#2b211c" stroke-width="4.5"/>
+          <ellipse cx="228" cy="96" rx="22" ry="11" transform="rotate(14 228 96)" fill="#ffd5c2" stroke="#2b211c" stroke-width="4.5"/>
+
+          <!-- Голова овечки -->
+          <rect x="112" y="66" width="116" height="82" rx="38" fill="#ffd5c2" stroke="#2b211c" stroke-width="5"/>
+
+          <!-- Темная пушистая чёлка -->
+          <path d="M132 68 C122 48 142 34 162 42 C174 28 204 32 208 50 C226 50 234 68 218 76 C192 84 154 82 132 68 Z" 
+                fill="url(#hairGrad)" stroke="#2b211c" stroke-width="5" stroke-linejoin="round"/>
+
+          <!-- Огромные выразительные глаза -->
+          <circle cx="144" cy="104" r="21" fill="#ffffff" stroke="#2b211c" stroke-width="4.5"/>
+          <circle cx="196" cy="104" r="21" fill="#ffffff" stroke="#2b211c" stroke-width="4.5"/>
+          <!-- Зрачки -->
+          <circle cx="149" cy="109" r="4.5" fill="#2b211c"/>
+          <circle cx="191" cy="109" r="4.5" fill="#2b211c"/>
+
+          <!-- Носик и мордочка -->
+          <path d="M170 104 L170 120" stroke="#2b211c" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M160 122 Q170 130 180 122" stroke="#2b211c" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+          <!-- Рубиновая печать слева -->
+          <g transform="translate(10, 78)">
+            <rect x="0" y="0" width="26" height="26" rx="4" fill="#c72c20" opacity="0.85"/>
+            <path d="M5 6 H21 M13 6 V21 M6 13 H20 M6 19 H20" stroke="#fff5df" stroke-width="1.8"/>
+          </g>
+
+          <!-- Золотые звёздочки -->
+          <path d="M250 16 L253 25 L262 28 L253 31 L250 40 L247 31 L238 28 L247 25 Z" fill="#f5c344" stroke="#2b211c" stroke-width="2"/>
+
+          <!-- Градиенты -->
+          <defs>
+            <linearGradient id="woolGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#787d87"/>
+              <stop offset="55%" stop-color="#585c65"/>
+              <stop offset="100%" stop-color="#43464e"/>
+            </linearGradient>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5d616b"/>
+              <stop offset="100%" stop-color="#3c3f46"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Основной текст поздравления -->
+      <div class="greeting-box">
+        <div class="greeting-main">新年快乐！祝你幸福！</div>
+        <div class="greeting-sub">愿你在新的一年里：羊财双收，万事顺遂，平安喜乐，心想事成！</div>
+        <div class="greeting-ru">С Новым годом! Счастья, удачи и процветания!</div>
+      </div>
+
+      <!-- Поле для случайного предсказания / пожелания -->
+      <div class="fortune-box" id="fortuneBox">
+        <div class="fortune-cn" id="fortuneCn">✨ 点击下方按钮，抽取你的羊年好运签 ✨</div>
+        <div class="fortune-ru" id="fortuneRu">Нажми на кнопку, чтобы запустить салют и получить пожелание</div>
+      </div>
+
+      <!-- Кнопки взаимодействия -->
+      <div class="actions">
+        <button class="btn btn-primary" id="btnFireworks">
+          🎆 抽好运 · 放烟花
+        </button>
+        <button class="btn btn-gold" id="btnEnvelopes">
+          🧧 撒红包雨
+        </button>
+      </div>
+
+      <!-- Подвал открытки -->
+      <div class="card-footer">
+        <div>🧧 羊财双收 · 岁岁平安</div>
+        <div class="seal-stamp">羊年<br>大吉</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ============================================================
+       1. ФОНОВЫЕ ИСКРЫ
+       ============================================================ */
+    (function createSparkles() {
+      const container = document.getElementById('sparklesContainer');
+      const colors = ['#f5c344', '#d93a2b', '#ff9eb5', '#ffe58f'];
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.animationDuration = (6 + Math.random() * 7) + 's';
+        s.style.animationDelay = (-Math.random() * 8) + 's';
+        s.style.background = colors[i % colors.length];
+        const size = 8 + Math.random() * 10;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        container.appendChild(s);
+      }
+    })();
+
+    /* ============================================================
+       2. СИСТЕМА ЧАСТИЦ (КОНФЕТТИ, МОНЕТЫ, САЛЮТ, КРАСНЫЕ КОНВЕРТЫ)
+       ============================================================ */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+    const envelopes = [];
+    let animationId = null;
+
+    const PARTICLE_COLORS = ['#d93a2b', '#f5c344', '#ffe58f', '#ff7b6b', '#ff9eb5', '#fffdf7', '#e84434'];
+
+    function spawnConfetti(count, originX = width / 2, originY = height * 0.42) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 11;
+        particles.push({
+          type: Math.random() < 0.25 ? 'coin' : 'confetti',
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          gravity: 0.22,
+          drag: 0.985,
+          size: 5 + Math.random() * 7,
+          color: PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.008
+        });
+      }
+      ensureLoop();
+    }
+
+    function spawnFirework(x = width / 2, y = height * 0.32) {
+      const count = 46 + Math.floor(Math.random() * 20);
+      const mainColor = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+      const secondColor = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 3.5 + Math.random() * 8.5;
+        particles.push({
+          type: 'spark',
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.09,
+          drag: 0.96,
+          size: 3 + Math.random() * 4,
+          color: i % 2 === 0 ? mainColor : secondColor,
+          rot: 0,
+          vRot: 0,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.012
+        });
+      }
+      ensureLoop();
+    }
+
+    function spawnRedEnvelopeRain(count = 18) {
+      for (let i = 0; i < count; i++) {
+        envelopes.push({
+          x: width * (0.08 + Math.random() * 0.84),
+          y: -60 - Math.random() * 240,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: 3 + Math.random() * 3.5,
+          size: 28 + Math.random() * 14,
+          rot: (Math.random() - 0.5) * 0.8,
+          vRot: (Math.random() - 0.5) * 0.04,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.03 + Math.random() * 0.03
+        });
+      }
+      ensureLoop();
+    }
+
+    function drawRedEnvelope(e) {
+      ctx.save();
+      ctx.translate(e.x, e.y);
+      ctx.rotate(e.rot);
+      const w = e.size;
+      const h = w * 1.35;
+
+      // Корпус конверта
+      ctx.fillStyle = '#d93a2b';
+      ctx.strokeStyle = '#2b211c';
+      ctx.lineWidth = 2.2;
+      roundRect(ctx, -w / 2, -h / 2, w, h, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      // Клапан
+      ctx.beginPath();
+      ctx.moveTo(-w / 2 + 2, -h / 2 + 4);
+      ctx.quadraticCurveTo(0, -h * 0.08, w / 2 - 2, -h / 2 + 4);
+      ctx.strokeStyle = '#f5c344';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Золотая печать
+      ctx.beginPath();
+      ctx.arc(0, -h * 0.14, w * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffe58f';
+      ctx.fill();
+      ctx.strokeStyle = '#2b211c';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function updateAndRender() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Частицы
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+
+        if (p.life <= 0 || p.y > height + 40) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+
+        if (p.type === 'spark') {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.type === 'coin') {
+          ctx.fillStyle = '#f5c344';
+          ctx.strokeStyle = '#2b211c';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fffdf7';
+          ctx.fillRect(-p.size * 0.25, -p.size * 0.25, p.size * 0.5, p.size * 0.5);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        }
+
+        ctx.restore();
+      }
+
+      // Красные конверты
+      for (let i = envelopes.length - 1; i >= 0; i--) {
+        const e = envelopes[i];
+        e.sway += e.swaySpeed;
+        e.x += Math.sin(e.sway) * 1.1 + e.vx;
+        e.y += e.vy;
+        e.rot += e.vRot;
+
+        if (e.y > height + 80) {
+          envelopes.splice(i, 1);
+          continue;
+        }
+        drawRedEnvelope(e);
+      }
+
+      if (particles.length > 0 || envelopes.length > 0) {
+        animationId = requestAnimationFrame(updateAndRender);
+      } else {
+        animationId = null;
+      }
+    }
+
+    function ensureLoop() {
+      if (!animationId) {
+        animationId = requestAnimationFrame(updateAndRender);
+      }
+    }
+
+    /* ============================================================
+       3. ОТКРЫТИЕ КОНВЕРТА -> ПОЯВЛЕНИЕ ОТКРЫТКИ
+       ============================================================ */
+    const envelopeStage = document.getElementById('envelopeStage');
+    const envelopeFlap = document.getElementById('envelopeFlap');
+    const envelopeSeal = document.getElementById('envelopeSeal');
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const cardStage = document.getElementById('cardStage');
+
+    let isOpened = false;
+
+    function openCard() {
+      if (isOpened) return;
+      isOpened = true;
+
+      // Анимация открытия клапана
+      envelopeFlap.style.transform = 'rotateX(175deg)';
+      envelopeSeal.style.transform = 'translate(-50%, -50%) scale(1.35) rotate(25deg)';
+      envelopeSeal.style.opacity = '0';
+
+      // Взрыв конфетти и монет
+      spawnConfetti(75, width / 2, height * 0.45);
+      setTimeout(() => spawnFirework(width * 0.3, height * 0.28), 180);
+      setTimeout(() => spawnFirework(width * 0.7, height * 0.28), 340);
+
+      // Переход к открытке
+      setTimeout(() => {
+        envelopeStage.classList.add('hidden');
+        cardStage.classList.add('visible');
+        spawnRedEnvelopeRain(10);
+      }, 420);
+    }
+
+    envelopeTrigger.addEventListener('click', openCard);
+    envelopeStage.addEventListener('click', openCard);
+
+    /* ============================================================
+       4. ИНТЕРАКТИВНЫЕ КНОПКИ И СЛУЧАЙНЫЕ ПОЖЕЛАНИЯ
+       ============================================================ */
+    const fortunes = [
+      { cn: '🧧 羊财双收，富贵吉祥！', ru: 'И овца, и богатство — всё приходит в дом!' },
+      { cn: '✨ 喜气洋洋，万事如意！', ru: 'Радость и исполнение всех желаний!' },
+      { cn: '🐑 三羊开泰，福气满满！', ru: 'Три овцы открывают путь к счастью и удаче!' },
+      { cn: '💰 前“羊”似锦，财源广进！', ru: 'Светлое будущее и широкий поток достатка!' },
+      { cn: '🏮 岁岁平安，身体健康！', ru: 'Мир и спокойствие в каждом году, крепкого здоровья!' },
+      { cn: '🎉 心想事成，幸福美满！', ru: 'Пусть мечты сбываются, а счастье будет полным!' },
+      { cn: '🧧 红包拿来，好运常在！', ru: 'Красный конверт в руках — удача всегда с тобой!' }
+    ];
+
+    let lastFortuneIndex = -1;
+    const fortuneBox = document.getElementById('fortuneBox');
+    const fortuneCn = document.getElementById('fortuneCn');
+    const fortuneRu = document.getElementById('fortuneRu');
+
+    function showRandomFortune() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * fortunes.length);
+      } while (idx === lastFortuneIndex && fortunes.length > 1);
+      lastFortuneIndex = idx;
+
+      const f = fortunes[idx];
+      fortuneBox.classList.remove('pop');
+      void fortuneBox.offsetWidth;
+      fortuneBox.classList.add('pop');
+
+      fortuneCn.textContent = f.cn;
+      fortuneRu.textContent = f.ru;
+    }
+
+    // Кнопка 1: Салют + случайное пожелание
+    document.getElementById('btnFireworks').addEventListener('click', (e) => {
+      showRandomFortune();
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top;
+
+      spawnFirework(width * 0.5, height * 0.25);
+      setTimeout(() => spawnFirework(width * 0.25, height * 0.34), 150);
+      setTimeout(() => spawnFirework(width * 0.75, height * 0.30), 300);
+      setTimeout(() => spawnConfetti(40, startX, startY), 80);
+    });
+
+    // Кнопка 2: Дождь из красных конвертов + золотые монеты
+    document.getElementById('btnEnvelopes').addEventListener('click', () => {
+      spawnRedEnvelopeRain(22);
+      spawnConfetti(45, width / 2, height * 0.35);
+      showRandomFortune();
+    });
+
+    // Дополнительно: клик по овечке тоже запускает искры и пожелание
+    document.querySelector('.sheep-art-wrap').addEventListener('click', () => {
+      const rect = document.querySelector('.sheep-art-wrap').getBoundingClientRect();
+      spawnConfetti(35, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      showRandomFortune();
+    });
+  </script>
+</body>
+</html>
